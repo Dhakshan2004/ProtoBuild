@@ -1,0 +1,1603 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FolioCraft — Modern Portfolio Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="32e47c5cfe4565e3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'deep-blue': '#1E3A8A',
+        'sky-blue': '#3B82F6',
+        'milk-white': '#F8FAFC',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#1E3A8A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#191B23',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B6C4FF',
+        'dark-on-secondary': '#05297A',
+        'dark-secondary-container': '#264191',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .preview-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .preview-scroll::-webkit-scrollbar-thumb { background: rgba(115, 118, 134, 0.28); border-radius: 9999px; }
+    .preview-scroll::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface-bright/85 backdrop-blur-md border-b border-light-outline-variant/60 px-gutter-md lg:px-gutter-lg py-gutter-sm">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="font-headline text-title-md" data-design-text-token="title-md">FC</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-none" data-design-text-token="title-md">FolioCraft</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Portfolio Builder</span>
+        </div>
+      </div>
+
+      <!-- Center View Toggle: Editor | Preview | Published View -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Workspace views" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+          <button type="button" role="tab" data-view-tab="editor" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Editor</span>
+          </button>
+          <button type="button" role="tab" data-view-tab="preview" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Preview</span>
+          </button>
+          <button type="button" role="tab" data-view-tab="published" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Published View</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Template Switcher Pill -->
+        <div class="hidden xl:inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60" aria-label="Template switcher">
+          <button type="button" data-template-btn="glass" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Glass Modern</span>
+          </button>
+          <button type="button" data-template-btn="minimal" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Minimal Dev</span>
+          </button>
+          <button type="button" data-template-btn="creative" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Creative Grid</span>
+          </button>
+        </div>
+
+        <button id="open-theme-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Theme Customizer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">palette</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Theme</span>
+        </button>
+
+        <button id="reset-demo-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          <span class="hidden md:inline" data-design-text-token="label-md">Reset Demo</span>
+        </button>
+
+        <button id="export-html-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+          <span data-design-text-token="label-md">Export HTML</span>
+        </button>
+
+        <button id="publish-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+          <span data-design-text-token="label-md">Save &amp; Publish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Editor / Preview Toggle Bar -->
+  <div id="mobile-split-toggle" class="lg:hidden bg-light-surface-bright border-b border-light-outline-variant/60 px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+    <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low">
+      <button type="button" data-mobile-pane="editor" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+        <span data-design-text-token="label-md">Edit Form</span>
+      </button>
+      <button type="button" data-mobile-pane="preview" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">
+        <span data-design-text-token="label-md">Live Canvas</span>
+      </button>
+    </div>
+    <select id="mobile-template-select" aria-label="Select template" class="rounded-full border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface">
+      <option value="glass">Glass Modern</option>
+      <option value="minimal">Minimal Dev</option>
+      <option value="creative">Creative Grid</option>
+    </select>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="workspace-root" class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
+
+    <!-- Left Panel: Structured Form Editor -->
+    <aside id="editor-panel" class="w-full lg:w-[440px] xl:w-[460px] shrink-0 bg-light-surface-bright/90 backdrop-blur-md border-r border-light-outline-variant/60 flex flex-col">
+      <!-- Editor Section Tabs -->
+      <nav aria-label="Editor sections" class="px-gutter-md py-gutter-sm border-b border-light-outline-variant/60 flex items-center gap-gutter-xs overflow-x-auto">
+        <button type="button" data-editor-tab="profile" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md">Profile</span>
+        </button>
+        <button type="button" data-editor-tab="skills" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+          <span data-design-text-token="label-md">Skills</span>
+        </button>
+        <button type="button" data-editor-tab="projects" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-md">Projects</span>
+        </button>
+        <button type="button" data-editor-tab="experience" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+          <span data-design-text-token="label-md">Experience</span>
+        </button>
+        <button type="button" data-editor-tab="sections" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+          <span data-design-text-token="label-md">Sections</span>
+        </button>
+      </nav>
+
+      <!-- Editor Tab Panels -->
+      <div id="editor-form-container" class="p-gutter-lg flex-1 overflow-y-auto preview-scroll flex flex-col gap-gutter-lg">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </aside>
+
+    <!-- Right Panel: Real-Time Live Preview Canvas -->
+    <section id="preview-panel" class="flex-1 bg-light-surface-container-low p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md min-w-0">
+      <!-- Preview Frame Toolbar -->
+      <div id="preview-toolbar" class="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-bright/80 backdrop-blur-md border border-light-outline-variant/60 rounded-full px-gutter-md py-gutter-xs shadow-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+          </div>
+          <span id="preview-url-label" class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-md py-gutter-xs rounded-full" data-design-text-token="mono-sm">foliocraft.app/u/aarav-mehta</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Template switcher for medium screens -->
+          <div class="xl:hidden inline-flex items-center gap-gutter-xs">
+            <button type="button" data-template-btn="glass" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Glass</button>
+            <button type="button" data-template-btn="minimal" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Minimal</button>
+            <button type="button" data-template-btn="creative" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Grid</button>
+          </div>
+
+          <!-- Viewport Toggle: Desktop / Tablet / Mobile -->
+          <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/60" aria-label="Viewport size">
+            <button type="button" data-viewport-btn="desktop" aria-label="Desktop viewport" class="p-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
+            </button>
+            <button type="button" data-viewport-btn="tablet" aria-label="Tablet viewport" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tablet_mac</span>
+            </button>
+            <button type="button" data-viewport-btn="mobile" aria-label="Mobile viewport" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Published View Banner (visible only in Published View) -->
+      <div id="published-banner" hidden class="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-bright border border-light-outline-variant/60 rounded-lg px-gutter-lg py-gutter-sm shadow-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">public</span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Public Portfolio Preview (/u/aarav-mehta)</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Live shareable view with your current template and theme settings.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="print-pdf-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-md">Save as PDF</span>
+          </button>
+          <button id="back-to-editor-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Back to Editor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Portfolio Canvas Frame -->
+      <div class="flex-1 flex justify-center items-start overflow-y-auto preview-scroll">
+        <div id="portfolio-frame" class="w-full bg-light-surface-bright rounded-xl border border-light-outline-variant/70 shadow-md overflow-hidden transition-all duration-surface-enter">
+          <!-- Active Portfolio Template Renders Here -->
+          <div id="portfolio-render-root"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Theme Customizer Drawer -->
+  <div id="theme-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/30 backdrop-blur-sm"></div>
+  <aside id="theme-drawer" hidden aria-label="Theme Customizer" class="fixed top-0 right-0 z-50 w-full max-w-sm min-h-screen bg-light-surface-bright border-l border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between border-b border-light-outline-variant/60 pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">palette</span>
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Theme Customizer</h2>
+      </div>
+      <button id="close-theme-btn" type="button" aria-label="Close theme customizer" class="p-gutter-xs rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Accent Color Picker -->
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Accent Color</span>
+      <div class="grid grid-cols-5 gap-gutter-sm">
+        <button type="button" data-accent-preset="#2563EB" aria-label="Royal Blue" class="h-10 rounded-md bg-royal-blue border-2 border-light-on-surface ring-2 ring-royal-blue/30"></button>
+        <button type="button" data-accent-preset="#059669" aria-label="Emerald" class="h-10 rounded-md border border-light-outline-variant" style="background-color:#059669;"></button>
+        <button type="button" data-accent-preset="#4F46E5" aria-label="Indigo" class="h-10 rounded-md border border-light-outline-variant" style="background-color:#4F46E5;"></button>
+        <button type="button" data-accent-preset="#334155" aria-label="Slate" class="h-10 rounded-md border border-light-outline-variant" style="background-color:#334155;"></button>
+        <button type="button" data-accent-preset="#E11D48" aria-label="Rose" class="h-10 rounded-md border border-light-outline-variant" style="background-color:#E11D48;"></button>
+      </div>
+      <label class="flex items-center gap-gutter-sm mt-gutter-xs">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Custom Hex:</span>
+        <input id="custom-accent-input" type="text" value="#2563EB" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+      </label>
+    </div>
+
+    <!-- Preview Mode: Light / Dark -->
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Preview Mode</span>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-mode-btn="light" class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+          <span data-design-text-token="label-md">Light</span>
+        </button>
+        <button type="button" data-mode-btn="dark" class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          <span data-design-text-token="label-md">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Font Selector -->
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Typography</span>
+      <div class="flex flex-col gap-gutter-xs">
+        <button type="button" data-font-btn="Poppins" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Poppins (Default)</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+        </button>
+        <button type="button" data-font-btn="Inter" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Inter</span>
+        </button>
+        <button type="button" data-font-btn="Plus Jakarta Sans" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Plus Jakarta Sans</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Export HTML Modal -->
+  <div id="export-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/40 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-light-surface-bright rounded-xl border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Standalone Portfolio HTML</h3>
+        <button id="close-export-btn" type="button" aria-label="Close export modal" class="p-gutter-xs rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        Copy the self-contained HTML below (styled with Tailwind CDN &amp; Poppins), or use the Stitch canvas Export menu for ZIP/Figma.
+      </p>
+      <textarea id="export-code-area" readonly rows="10" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-mono text-mono-sm text-light-on-surface"></textarea>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="copy-export-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-md">Copy HTML</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-gutter-lg right-gutter-lg z-50 flex items-center gap-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm rounded-full shadow-lg">
+    <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Saved</span>
+  </div>
+
+  <script data-stitch-original-script="c11373702bc1c689===../../images/avatar_hero.jpg|||e8643b88117d9986===../../images/avatar_about.jpg|||c11373702bc1c689===../../images/avatar_hero.jpg|||e8643b88117d9986===../../images/avatar_about.jpg|||a7aba5236c90a903===../../images/project_analytics.jpg|||7525c80a21f0946b===../../images/project_mobile.jpg|||9e60f0325f1ae05c===../../images/project_web.jpg|||9e60f0325f1ae05c===../../images/project_web.jpg">
+    (function () {
+      const STORAGE_KEY = 'foliocraft_portfolio_state_v1';
+
+      const AVATAR_PRESETS = [
+        { label: 'Studio Portrait', url: 'https://lh3.googleusercontent.com/aida/ALJJyrBlBcB_aUa_gkaOmKGjP3KDtl0Kdo-yRXHX7-djmPCPZ_s8mfstz488U-km33VrjUq4YCxS4TNj3PIG9WvHf_qxoNVtv4zw00_wUH6aLSxdKP6_bwJICef7fZYmVADWiicIxliH3V6otGPRnT8GeL-MTX7GyWvTMN_XbInkPJeZLIrKU0h3pRk3zxRqPjJ7OhsqJHc_gocXZePy0zdCEK4mFECDoXrHHIN5uhikR4FkHsgh5c-g' },
+        { label: 'Workspace Candid', url: 'https://lh3.googleusercontent.com/aida/ALJJyrCI3IZ3hZy7x47fLYCsZQY_cnZN-GU5f7gavAEZ8W6l7ombc3DaDkjzGJ1S0QdhKK4JPd7S6WvvjorlVAM9k1YRH1tnOyhW2_CCoLr6Z38ne22x4fVBh640wcEemmGRBcuvYTgJdT5QXCs_axXV0Nr0jQ4xPzcCsYzBtERzjhBCM-c6fDGyIeLQZevb_PTjmOtSUzvm87C_j1pa2uoFNsQqJcqh1L6YASt4n94ZxWRznafjy2X8Fg' }
+      ];
+
+      const DEFAULT_DATA = {
+        profile: {
+          firstName: 'Aarav',
+          lastName: 'Mehta',
+          headline: 'Full-Stack Developer & UI Designer',
+          bio: 'I am a product-focused full-stack developer and UI designer based in Bengaluru, passionate about crafting crisp, user-centered web applications that deliver measurable impact.',
+          aboutBio: 'With 4+ years of experience bridging modern frontend architecture and scalable backend systems, I turn complex workflows into intuitive, high-performing digital products.',
+          location: 'Bengaluru, India',
+          email: 'aarav@foliocraft.dev',
+          avatarUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBlBcB_aUa_gkaOmKGjP3KDtl0Kdo-yRXHX7-djmPCPZ_s8mfstz488U-km33VrjUq4YCxS4TNj3PIG9WvHf_qxoNVtv4zw00_wUH6aLSxdKP6_bwJICef7fZYmVADWiicIxliH3V6otGPRnT8GeL-MTX7GyWvTMN_XbInkPJeZLIrKU0h3pRk3zxRqPjJ7OhsqJHc_gocXZePy0zdCEK4mFECDoXrHHIN5uhikR4FkHsgh5c-g',
+          aboutImageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrCI3IZ3hZy7x47fLYCsZQY_cnZN-GU5f7gavAEZ8W6l7ombc3DaDkjzGJ1S0QdhKK4JPd7S6WvvjorlVAM9k1YRH1tnOyhW2_CCoLr6Z38ne22x4fVBh640wcEemmGRBcuvYTgJdT5QXCs_axXV0Nr0jQ4xPzcCsYzBtERzjhBCM-c6fDGyIeLQZevb_PTjmOtSUzvm87C_j1pa2uoFNsQqJcqh1L6YASt4n94ZxWRznafjy2X8Fg',
+          stats: [
+            { value: '4+', label: 'Years Experience' },
+            { value: '38+', label: 'Projects Completed' },
+            { value: '24+', label: 'Happy Clients' }
+          ],
+          socials: {
+            github: 'https://github.com/aaravmehta',
+            linkedin: 'https://linkedin.com/in/aaravmehta',
+            website: 'https://aaravmehta.dev',
+            twitter: 'https://x.com/aaravmehta'
+          }
+        },
+        skills: [
+          { id: 's1', name: 'React & TypeScript', category: 'Frontend', level: 95, icon: 'code' },
+          { id: 's2', name: 'UI/UX & Figma', category: 'Design', level: 92, icon: 'design_services' },
+          { id: 's3', name: 'Node.js & Postgres', category: 'Backend', level: 90, icon: 'dns' },
+          { id: 's4', name: 'Tailwind & Vite', category: 'Tools', level: 94, icon: 'bolt' }
+        ],
+        projects: [
+          {
+            id: 'p1',
+            title: 'CloudPulse Analytics',
+            subtitle: 'SaaS Telemetry Dashboard',
+            description: 'Real-time cloud observability platform with WebSocket streaming metrics, interactive cohort charts, and role-based access control.',
+            techStack: ['React', 'TypeScript', 'Tailwind CSS', 'WebSockets'],
+            liveUrl: 'https://cloudpulse.demo',
+            githubUrl: 'https://github.com/aaravmehta/cloudpulse',
+            imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBMYYsNmBUqw2JuF43NKI8D-W0wryzpoeUHCelbHYdBkMSLU8HfaBblodEGe0o4cINxbtDDnb2sPeTcQoXyrmK1m3AoM1ZxDe12NnVCtmBWSEOUBFQ6HisA1WbzP0hJ0G0zjJ1OhOywg0G9KZFa4TBuZ5YeDKVv6OmGPDfKagmbaQGQkvQ3Clvi4_O4E1QJUtykoFt98UuGMTq8dmmuFet_PLrrd2tfx5MPt36DlCBVY7rOd2Ff7pj85k2n'
+          },
+          {
+            id: 'p2',
+            title: 'FinFlow Mobile',
+            subtitle: 'Personal Finance & Budgeting',
+            description: 'Cross-platform mobile banking experience featuring instant expense categorization, savings goals, and biometric security.',
+            techStack: ['React Native', 'Node.js', 'PostgreSQL'],
+            liveUrl: 'https://finflow.demo',
+            githubUrl: 'https://github.com/aaravmehta/finflow',
+            imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAioFCM6Zo_0kBwN1AORb0yV63bzHfVg0PH9gWhmaAT7rH3P4fySCmj5dzHxzDZaW-ByjVQYKQJxybpB0Z14_vgFTBV6STOfi0JQVKVkATQ3bV6gZXc1bR6FmkMiwPLFNE61XnhHA4SX_lfin6pGBzFW_aC6wlXW160LtS3xc-vnEvPF3h5z0aipEywUjGMtNeKaHidZk13Dj-ECSctswy9eS9_RarGuzksC31QYgBB-5KpDi7_Glw0'
+          },
+          {
+            id: 'p3',
+            title: 'Voyageur Booking',
+            subtitle: 'Curated Travel Platform',
+            description: 'High-conversion travel discovery web app with dynamic itinerary builder, instant availability search, and editorial destination guides.',
+            techStack: ['Next.js', 'Prisma', 'Stripe'],
+            liveUrl: 'https://voyageur.demo',
+            githubUrl: 'https://github.com/aaravmehta/voyageur',
+            imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAkSDZ3M9arukZ67Bph2YBHNPQREAwIjKC2zcrsZUk2lUOwf4-89Z9FZSGsg1JhBiv3jUneNRf0yNlm8rbAfKj2pBjusKk9YLFZ35kW9mgR9iUXKBvrImpBwcSzg-O56o81NwjVk-Pd4LasCXvY9GM9myU5yz2t3B31pW_vidVV-vi_mzJt88DMPz8KliAwV2qR3tGj3-YQ8DwG3V_ldvA3JGCVduEM8bMQrBs1x6-jOl42a2s'
+          }
+        ],
+        experience: [
+          {
+            id: 'e1',
+            role: 'Senior Full-Stack Engineer',
+            company: 'NovaStack Labs',
+            duration: '2024 — Present',
+            description: 'Leading frontend architecture and design system engineering for enterprise developer tools serving 120K+ monthly active users.'
+          },
+          {
+            id: 'e2',
+            role: 'Product Engineer & UI Designer',
+            company: 'BrightPixel Studio',
+            duration: '2022 — 2024',
+            description: 'Designed and shipped 15+ responsive SaaS dashboards and marketing platforms for early-stage fintech startups.'
+          }
+        ],
+        sections: [
+          { id: 'hero', label: 'Hero', visible: true },
+          { id: 'skills', label: 'Skills', visible: true },
+          { id: 'about', label: 'About', visible: true },
+          { id: 'projects', label: 'Projects', visible: true },
+          { id: 'experience', label: 'Experience', visible: true },
+          { id: 'contact', label: 'Contact', visible: true }
+        ],
+        settings: {
+          template: 'glass',
+          accentColor: '#2563EB',
+          mode: 'light',
+          font: 'Poppins',
+          viewport: 'desktop',
+          viewMode: 'editor',
+          editorTab: 'profile'
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.profile && parsed.settings) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function getAiSuggestion(original, tone, kind) {
+        const clean = (original || '').trim();
+        if (kind === 'bio') {
+          if (tone === 'Professional') return 'Results-driven full-stack engineer and UI designer specializing in resilient web architecture, accessible design systems, and end-to-end product delivery.';
+          if (tone === 'Concise') return 'Full-stack developer & UI designer crafting fast, minimalist web apps with React, TypeScript, and Node.js.';
+          return 'Built and scaled 38+ high-impact web applications, pairing clean React/TypeScript engineering with conversion-focused UI design.';
+        }
+        if (tone === 'Professional') return clean + ' Engineered with modular TypeScript components, automated testing, and responsive accessibility.';
+        if (tone === 'Concise') return clean.split('.')[0] + ' — built for speed, clarity, and seamless cross-device performance.';
+        return 'Delivered measurable user engagement gains: ' + clean;
+      }
+
+      // Render Editor Panel
+      function renderEditor() {
+        const container = document.getElementById('editor-form-container');
+        const tab = state.settings.editorTab;
+
+        document.querySelectorAll('[data-editor-tab]').forEach(btn => {
+          const active = btn.dataset.editorTab === tab;
+          btn.className = active
+            ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0'
+            : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md shrink-0';
+        });
+
+        if (tab === 'profile') {
+          const p = state.profile;
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">First Name</span>
+                  <input data-profile-field="firstName" type="text" value="${esc(p.firstName)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">Last Name</span>
+                  <input data-profile-field="lastName" type="text" value="${esc(p.lastName)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                </label>
+              </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Professional Headline</span>
+                <input data-profile-field="headline" type="text" value="${esc(p.headline)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+              </label>
+              <div class="flex flex-col gap-gutter-xs relative">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface">Short Bio</span>
+                  <button type="button" data-ai-toggle="bio" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:bg-light-surface-variant">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+                    <span>Enhance with AI</span>
+                  </button>
+                </div>
+                <textarea data-profile-field="bio" rows="3" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">${esc(p.bio)}</textarea>
+                <div id="ai-popover-bio" hidden class="rounded-md bg-light-surface-bright border border-light-primary/40 shadow-md p-gutter-sm flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-xs">Tone:</span>
+                  <button type="button" data-ai-apply="bio" data-tone="Professional" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low hover:bg-light-secondary-container font-label text-label-sm text-light-on-surface">Professional</button>
+                  <button type="button" data-ai-apply="bio" data-tone="Concise" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low hover:bg-light-secondary-container font-label text-label-sm text-light-on-surface">Concise</button>
+                  <button type="button" data-ai-apply="bio" data-tone="Impact-Focused" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low hover:bg-light-secondary-container font-label text-label-sm text-light-on-surface">Impact-Focused</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">Location</span>
+                  <input data-profile-field="location" type="text" value="${esc(p.location)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">Email</span>
+                  <input data-profile-field="email" type="email" value="${esc(p.email)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                </label>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Avatar Picker</span>
+                <div class="flex items-center gap-gutter-sm">
+                  ${AVATAR_PRESETS.map(av => `
+                    <button type="button" data-avatar-pick="${av.url}" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border ${p.avatarUrl === av.url ? 'border-light-primary bg-light-secondary-container text-light-on-secondary-container' : 'border-light-outline-variant bg-light-surface-bright text-light-on-surface-variant'} font-label text-label-sm">
+                      <img src="${av.url}" alt="${av.label}" class="w-6 h-6 rounded-full object-cover">
+                      <span>${av.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface">Social Links</span>
+                <input data-social-field="github" type="url" placeholder="GitHub URL" value="${esc(p.socials.github)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface">
+                <input data-social-field="linkedin" type="url" placeholder="LinkedIn URL" value="${esc(p.socials.linkedin)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface">
+                <input data-social-field="website" type="url" placeholder="Website URL" value="${esc(p.socials.website)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface">
+                <input data-social-field="twitter" type="url" placeholder="X / Twitter URL" value="${esc(p.socials.twitter)}" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface">
+              </div>
+            </div>
+          `;
+        } else if (tab === 'skills') {
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Skills &amp; Proficiency</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${state.skills.length} skills</span>
+              </div>
+              <form id="add-skill-form" class="flex gap-gutter-xs">
+                <input id="new-skill-name" type="text" placeholder="Add skill (e.g. GraphQL)" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                <select id="new-skill-cat" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <option value="Frontend">Frontend</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Design">Design</option>
+                  <option value="Tools">Tools</option>
+                </select>
+                <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Add</button>
+              </form>
+              <div class="flex flex-col gap-gutter-sm">
+                ${state.skills.map(s => `
+                  <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface">${esc(s.name)}</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">${esc(s.category)} · ${s.level}%</p>
+                    </div>
+                    <button type="button" data-delete-skill="${s.id}" aria-label="Remove ${esc(s.name)}" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-error">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (tab === 'projects') {
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Featured Projects</h3>
+                <button id="add-project-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span>Add Project</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                ${state.projects.map((proj, idx) => `
+                  <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-md text-light-primary">Project #${idx + 1}</span>
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" data-move-proj="${idx}" data-dir="-1" aria-label="Move project up" class="p-gutter-xs rounded-full hover:bg-light-surface-bright text-light-on-surface-variant">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+                        </button>
+                        <button type="button" data-move-proj="${idx}" data-dir="1" aria-label="Move project down" class="p-gutter-xs rounded-full hover:bg-light-surface-bright text-light-on-surface-variant">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                        </button>
+                        <button type="button" data-delete-proj="${proj.id}" aria-label="Delete project" class="p-gutter-xs rounded-full hover:bg-light-surface-bright text-light-error">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </div>
+                    <input data-proj-id="${proj.id}" data-proj-field="title" type="text" value="${esc(proj.title)}" placeholder="Project Title" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+                    <input data-proj-id="${proj.id}" data-proj-field="subtitle" type="text" value="${esc(proj.subtitle)}" placeholder="Subtitle" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Description</span>
+                      <button type="button" data-ai-toggle="proj-${proj.id}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+                        <span>Enhance with AI</span>
+                      </button>
+                    </div>
+                    <textarea data-proj-id="${proj.id}" data-proj-field="description" rows="2" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">${esc(proj.description)}</textarea>
+                    <div id="ai-popover-proj-${proj.id}" hidden class="rounded-md bg-light-surface-bright border border-light-primary/40 shadow-sm p-gutter-xs flex flex-wrap items-center gap-gutter-xs">
+                      <button type="button" data-ai-apply="proj-${proj.id}" data-tone="Professional" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low font-label text-label-sm">Professional</button>
+                      <button type="button" data-ai-apply="proj-${proj.id}" data-tone="Concise" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low font-label text-label-sm">Concise</button>
+                      <button type="button" data-ai-apply="proj-${proj.id}" data-tone="Impact-Focused" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low font-label text-label-sm">Impact-Focused</button>
+                    </div>
+                    <input data-proj-id="${proj.id}" data-proj-field="techStack" type="text" value="${esc(proj.techStack.join(', '))}" placeholder="Tech stack (comma separated)" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (tab === 'experience') {
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Experience &amp; Education</h3>
+                <button id="add-exp-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span>Add Entry</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                ${state.experience.map(exp => `
+                  <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md text-light-primary">${esc(exp.duration)}</span>
+                      <button type="button" data-delete-exp="${exp.id}" aria-label="Delete entry" class="p-gutter-xs rounded-full text-light-error">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                    <input data-exp-id="${exp.id}" data-exp-field="role" type="text" value="${esc(exp.role)}" placeholder="Role / Degree" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+                    <div class="grid grid-cols-2 gap-gutter-xs">
+                      <input data-exp-id="${exp.id}" data-exp-field="company" type="text" value="${esc(exp.company)}" placeholder="Company" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                      <input data-exp-id="${exp.id}" data-exp-field="duration" type="text" value="${esc(exp.duration)}" placeholder="Duration" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                    </div>
+                    <textarea data-exp-id="${exp.id}" data-exp-field="description" rows="2" class="rounded-md border border-light-outline-variant bg-light-surface-bright px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">${esc(exp.description)}</textarea>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (tab === 'sections') {
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Section Order &amp; Visibility</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Reorder or toggle sections to customize your live portfolio layout.</p>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                ${state.sections.map((sec, idx) => `
+                  <div class="flex items-center justify-between p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" data-toggle-sec="${sec.id}" aria-label="Toggle ${sec.label}" class="p-gutter-xs rounded-full ${sec.visible ? 'text-light-primary' : 'text-light-outline'}">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${sec.visible ? 'visibility' : 'visibility_off'}</span>
+                      </button>
+                      <span class="font-label text-label-lg ${sec.visible ? 'text-light-on-surface' : 'text-light-outline line-through'}">${sec.label}</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" data-move-sec="${idx}" data-dir="-1" aria-label="Move ${sec.label} up" class="p-gutter-xs rounded-full hover:bg-light-surface-bright text-light-on-surface-variant">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+                      </button>
+                      <button type="button" data-move-sec="${idx}" data-dir="1" aria-label="Move ${sec.label} down" class="p-gutter-xs rounded-full hover:bg-light-surface-bright text-light-on-surface-variant">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Render Active Portfolio Template
+      function renderPortfolio() {
+        const root = document.getElementById('portfolio-render-root');
+        const p = state.profile;
+        const accent = state.settings.accentColor || '#2563EB';
+        const isDark = state.settings.mode === 'dark';
+        const tpl = state.settings.template;
+        const font = state.settings.font || 'Poppins';
+
+        const initials = (p.firstName.charAt(0) + p.lastName.charAt(0)).toUpperCase();
+        const surfaceBg = isDark ? 'bg-dark-surface text-dark-on-surface' : 'bg-light-surface-bright text-light-on-surface';
+        const cardBg = isDark ? 'bg-dark-surface-container border-dark-outline-variant/60 text-dark-on-surface' : 'bg-light-surface-bright/85 backdrop-blur-md border-light-outline-variant/60 text-light-on-surface';
+        const mutedText = isDark ? 'text-dark-on-surface-variant' : 'text-light-on-surface-variant';
+        const softSectionBg = isDark ? 'bg-dark-surface-container-low' : 'bg-light-surface-container-low';
+
+        const visibleSections = state.sections.filter(s => s.visible).map(s => s.id);
+
+        // Template-specific rendering
+        if (tpl === 'minimal') {
+          root.innerHTML = `
+            <div class="${surfaceBg} p-gutter-xl" style="font-family: '${font}', sans-serif;">
+              <div class="max-w-3xl mx-auto flex flex-col gap-section">
+                <header class="flex items-center justify-between border-b ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'} pb-gutter-md">
+                  <span class="font-mono text-mono-sm" style="color:${accent}">~/u/${esc(p.firstName.toLowerCase())}-${esc(p.lastName.toLowerCase())}</span>
+                  <a href="mailto:${esc(p.email)}" class="font-label text-label-md underline" style="color:${accent}">${esc(p.email)}</a>
+                </header>
+                ${visibleSections.map(secId => {
+                  if (secId === 'hero') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <div class="flex items-center gap-gutter-md">
+                        <img src="${esc(p.avatarUrl)}" alt="${esc(p.firstName)}" class="w-16 h-16 rounded-full object-cover border ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'}">
+                        <div>
+                          <h1 class="font-headline text-headline-lg">${esc(p.firstName)} ${esc(p.lastName)}</h1>
+                          <p class="font-body text-body-lg ${mutedText}">${esc(p.headline)} · ${esc(p.location)}</p>
+                        </div>
+                      </div>
+                      <p class="font-body text-body-lg ${mutedText} max-w-prose text-pretty">${esc(p.bio)}</p>
+                    </section>`;
+                  if (secId === 'skills') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-title-lg border-b ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'} pb-gutter-xs">Technical Stack</h2>
+                      <div class="flex flex-wrap gap-gutter-sm">
+                        ${state.skills.map(s => `<span class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-sm border ${isDark ? 'border-dark-outline-variant bg-dark-surface-container' : 'border-light-outline-variant bg-light-surface-container-low'}">${esc(s.name)}</span>`).join('')}
+                      </div>
+                    </section>`;
+                  if (secId === 'projects') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-title-lg border-b ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'} pb-gutter-xs">Selected Work</h2>
+                      <div class="flex flex-col gap-gutter-md">
+                        ${state.projects.map(proj => `
+                          <article class="p-gutter-lg rounded-md border ${cardBg} flex flex-col gap-gutter-sm">
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                              <h3 class="font-title text-title-lg">${esc(proj.title)}</h3>
+                              <span class="font-mono text-mono-sm" style="color:${accent}">${esc(proj.subtitle)}</span>
+                            </div>
+                            <p class="font-body text-body-md ${mutedText}">${esc(proj.description)}</p>
+                            <div class="flex flex-wrap gap-gutter-xs">
+                              ${proj.techStack.map(t => `<span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm ${softSectionBg} ${mutedText}">${esc(t)}</span>`).join('')}
+                            </div>
+                          </article>
+                        `).join('')}
+                      </div>
+                    </section>`;
+                  if (secId === 'experience') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-title-lg border-b ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'} pb-gutter-xs">Experience</h2>
+                      <div class="flex flex-col gap-gutter-md">
+                        ${state.experience.map(exp => `
+                          <div class="flex flex-col gap-gutter-xs">
+                            <div class="flex items-center justify-between">
+                              <strong class="font-title text-title-md">${esc(exp.role)} — ${esc(exp.company)}</strong>
+                              <span class="font-mono text-mono-sm ${mutedText}">${esc(exp.duration)}</span>
+                            </div>
+                            <p class="font-body text-body-md ${mutedText}">${esc(exp.description)}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </section>`;
+                  if (secId === 'contact') return `
+                    <footer class="pt-gutter-lg border-t ${isDark ? 'border-dark-outline-variant' : 'border-light-outline-variant'} flex flex-wrap items-center justify-between gap-gutter-sm">
+                      <span class="font-body text-body-sm ${mutedText}">© 2026 ${esc(p.firstName)} ${esc(p.lastName)}</span>
+                      <a href="mailto:${esc(p.email)}" class="px-gutter-lg py-gutter-xs rounded-full text-light-on-primary font-label text-label-md" style="background-color:${accent}">Get in Touch</a>
+                    </footer>`;
+                  return '';
+                }).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (tpl === 'creative') {
+          root.innerHTML = `
+            <div class="${surfaceBg} p-gutter-xl" style="font-family: '${font}', sans-serif;">
+              <div class="max-w-5xl mx-auto flex flex-col gap-section">
+                <header class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-primary font-headline text-title-md" style="background-color:${accent}">${initials}</span>
+                    <span class="font-title text-title-md">${esc(p.firstName)} ${esc(p.lastName)}</span>
+                  </div>
+                  <a href="mailto:${esc(p.email)}" class="px-gutter-lg py-gutter-xs rounded-full text-light-on-primary font-label text-label-md" style="background-color:${accent}">Let's Talk</a>
+                </header>
+                ${visibleSections.map(secId => {
+                  if (secId === 'hero') return `
+                    <section class="rounded-xl p-gutter-xl text-light-inverse-on-surface bg-light-inverse-surface grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                      <div class="md:col-span-7 flex flex-col gap-gutter-md">
+                        <span class="font-label text-label-sm uppercase tracking-widest" style="color:${accent}">${esc(p.location)}</span>
+                        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-balance">${esc(p.headline)}</h1>
+                        <p class="font-body text-body-lg opacity-85">${esc(p.bio)}</p>
+                      </div>
+                      <div class="md:col-span-5 flex justify-center">
+                        <img src="${esc(p.avatarUrl)}" alt="${esc(p.firstName)}" class="w-56 h-64 rounded-xl object-cover shadow-lg">
+                      </div>
+                    </section>`;
+                  if (secId === 'projects') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-headline-md">Asymmetric Showcase</h2>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+                        ${state.projects.map((proj, i) => `
+                          <article class="${i === 0 ? 'md:col-span-7' : 'md:col-span-5'} rounded-xl border ${cardBg} overflow-hidden shadow-sm flex flex-col">
+                            <img src="${esc(proj.imageUrl)}" alt="${esc(proj.title)}" class="w-full h-48 object-cover">
+                            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                              <span class="font-label text-label-sm" style="color:${accent}">${esc(proj.subtitle)}</span>
+                              <h3 class="font-title text-title-lg">${esc(proj.title)}</h3>
+                              <p class="font-body text-body-md ${mutedText}">${esc(proj.description)}</p>
+                            </div>
+                          </article>
+                        `).join('')}
+                      </div>
+                    </section>`;
+                  if (secId === 'skills') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-headline-md">Core Capabilities</h2>
+                      <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+                        ${state.skills.map(s => `
+                          <div class="p-gutter-md rounded-lg border ${cardBg} flex flex-col gap-gutter-xs">
+                            <span class="font-title text-title-md">${esc(s.name)}</span>
+                            <span class="font-body text-body-sm ${mutedText}">${esc(s.category)}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </section>`;
+                  if (secId === 'experience') return `
+                    <section class="flex flex-col gap-gutter-md">
+                      <h2 class="font-headline text-headline-md">Journey</h2>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                        ${state.experience.map(exp => `
+                          <div class="p-gutter-lg rounded-lg border ${cardBg} flex flex-col gap-gutter-xs">
+                            <span class="font-label text-label-sm" style="color:${accent}">${esc(exp.duration)}</span>
+                            <h3 class="font-title text-title-lg">${esc(exp.role)}</h3>
+                            <p class="font-label text-label-md ${mutedText}">${esc(exp.company)}</p>
+                            <p class="font-body text-body-sm ${mutedText}">${esc(exp.description)}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </section>`;
+                  return '';
+                }).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Default Template: "Glass Modern" (faithfully inspired by uploads/image-45b04c.png in FolioCraft Milk-White & Royal Blue)
+        root.innerHTML = `
+          <div class="${surfaceBg}" style="font-family: '${font}', sans-serif;">
+            <!-- Portfolio Header -->
+            <header class="px-gutter-xl py-gutter-md border-b ${isDark ? 'border-dark-outline-variant/40' : 'border-light-outline-variant/40'} flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tracking-tight" style="color:${accent}">${initials}</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md leading-tight">${esc(p.firstName)} ${esc(p.lastName)}</span>
+                  <span class="font-body text-body-sm ${mutedText}">${esc(p.headline.split('&')[0])}</span>
+                </div>
+              </div>
+              <nav class="hidden md:flex items-center gap-gutter-lg font-label text-label-md ${mutedText}">
+                <span style="color:${accent}" class="border-b-2 pb-1" style="border-color:${accent}">Home</span>
+                <span>About</span>
+                <span>Portfolio</span>
+                <span>Skills</span>
+                <span>Contact</span>
+              </nav>
+              <a href="mailto:${esc(p.email)}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-primary font-label text-label-md shadow-sm" style="background-color:${accent}">
+                <span>Download CV</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              </a>
+            </header>
+
+            <div class="flex flex-col">
+              ${visibleSections.map(secId => {
+                if (secId === 'hero') return `
+                  <section class="px-gutter-xl py-section ${isDark ? 'bg-dark-surface' : 'bg-gradient-to-br from-light-surface to-light-surface-container'}">
+                    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+                      <div class="md:col-span-6 flex flex-col gap-gutter-md">
+                        <span class="font-label text-label-sm uppercase tracking-widest ${mutedText}">HELLO, I'M</span>
+                        <div>
+                          <h1 class="font-headline text-display-lg-mobile md:text-display-lg leading-tight">
+                            <span>${esc(p.firstName)} </span><span style="color:${accent}">${esc(p.lastName)}</span>
+                          </h1>
+                          <p class="font-headline text-headline-md ${mutedText} mt-gutter-xs">${esc(p.headline)}</p>
+                        </div>
+                        <p class="font-body text-body-md ${mutedText} max-w-prose text-pretty">${esc(p.bio)}</p>
+                        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                          <a href="#projects" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-primary font-label text-label-md shadow-sm" style="background-color:${accent}">
+                            <span>View My Work</span>
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                          </a>
+                          <a href="mailto:${esc(p.email)}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border ${isDark ? 'border-dark-outline-variant text-dark-on-surface' : 'border-light-outline-variant bg-light-surface-bright text-light-on-surface'} font-label text-label-md">
+                            <span>Hire Me</span>
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                          </a>
+                        </div>
+                        <div class="flex items-center gap-gutter-md pt-gutter-xs ${mutedText}">
+                          <span class="font-label text-label-sm">GitHub</span>
+                          <span class="font-label text-label-sm">LinkedIn</span>
+                          <span class="font-label text-label-sm">Website</span>
+                          <span class="font-label text-label-sm">X</span>
+                        </div>
+                      </div>
+                      <div class="md:col-span-6 relative flex justify-center items-center">
+                        <div class="w-64 h-72 rounded-xl transform -rotate-3" style="background-color:${accent}; opacity: 0.92;"></div>
+                        <img src="${esc(p.avatarUrl)}" alt="${esc(p.firstName)} ${esc(p.lastName)}" class="absolute w-64 h-72 rounded-xl object-cover shadow-xl border-4 ${isDark ? 'border-dark-surface' : 'border-light-surface-bright'}">
+                        <div class="hidden sm:flex items-center gap-gutter-xs absolute -bottom-3 right-6 px-gutter-md py-gutter-xs rounded-full ${cardBg} border shadow-md">
+                          <span class="material-symbols-outlined text-title-md" style="color:${accent}" aria-hidden="true">verified</span>
+                          <span class="font-label text-label-sm">Designing Better Experiences</span>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                `;
+
+                if (secId === 'skills') return `
+                  <section class="px-gutter-xl py-section">
+                    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+                      <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+                        <span class="font-label text-label-sm uppercase tracking-widest" style="color:${accent}">MY SKILLS</span>
+                        <h2 class="font-headline text-headline-md text-balance">Design &amp; Code Skills That Bring Ideas to Life</h2>
+                        <p class="font-body text-body-sm ${mutedText}">Combining modern frontend engineering with structured UI craft.</p>
+                        <div class="pt-gutter-xs">
+                          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border font-label text-label-md" style="border-color:${accent}; color:${accent}">
+                            <span>Explore Stack</span>
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+                        ${state.skills.slice(0, 4).map(s => `
+                          <article class="rounded-lg border p-gutter-md shadow-sm flex flex-col gap-gutter-sm ${cardBg}">
+                            <div class="w-10 h-10 rounded-md flex items-center justify-center bg-light-secondary-container text-light-on-secondary-container">
+                              <span class="material-symbols-outlined text-title-lg" style="color:${accent}" aria-hidden="true">${esc(s.icon || 'code')}</span>
+                            </div>
+                            <div class="min-w-0">
+                              <h3 class="font-title text-label-lg leading-snug">${esc(s.name)}</h3>
+                              <p class="font-body text-body-sm ${mutedText}">${esc(s.category)}</p>
+                            </div>
+                            <div class="flex items-center gap-gutter-xs mt-auto pt-gutter-xs">
+                              <div class="flex-1 h-1.5 rounded-full bg-light-surface-dim overflow-hidden">
+                                <div class="h-full rounded-full" style="width:${s.level}%; background-color:${accent}"></div>
+                              </div>
+                              <span class="font-label text-label-sm ${mutedText} tabular-nums">${s.level}%</span>
+                            </div>
+                          </article>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </section>
+                `;
+
+                if (secId === 'about') return `
+                  <section class="px-gutter-xl py-section ${softSectionBg}">
+                    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+                      <div class="md:col-span-5 relative flex justify-center">
+                        <img src="${esc(p.aboutImageUrl)}" alt="Working in studio" class="w-full max-w-sm h-72 object-cover rounded-xl shadow-md">
+                        <div class="absolute -bottom-4 left-4 px-gutter-md py-gutter-sm rounded-lg border shadow-md flex items-center gap-gutter-sm ${cardBg}">
+                          <div class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-primary" style="background-color:${accent}">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                          </div>
+                          <div>
+                            <p class="font-headline text-title-md leading-none">${esc(p.stats[0].value)}</p>
+                            <p class="font-body text-body-sm ${mutedText}">${esc(p.stats[0].label)}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="md:col-span-7 flex flex-col gap-gutter-md">
+                        <span class="font-label text-label-sm uppercase tracking-widest" style="color:${accent}">ABOUT ME</span>
+                        <div>
+                          <h2 class="font-headline text-headline-lg">I'm ${esc(p.firstName)} ${esc(p.lastName)}</h2>
+                          <p class="font-title text-title-lg ${mutedText}">${esc(p.headline)}</p>
+                        </div>
+                        <p class="font-body text-body-md ${mutedText} text-pretty">${esc(p.aboutBio)}</p>
+                        <div class="grid grid-cols-3 gap-gutter-md py-gutter-xs">
+                          ${p.stats.map(st => `
+                            <div>
+                              <p class="font-headline text-headline-md tabular-nums">${esc(st.value)}</p>
+                              <p class="font-body text-body-sm ${mutedText}">${esc(st.label)}</p>
+                            </div>
+                          `).join('')}
+                        </div>
+                        <div>
+                          <a href="mailto:${esc(p.email)}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-primary font-label text-label-md shadow-sm" style="background-color:${accent}">
+                            <span>Let's Work Together</span>
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                `;
+
+                if (secId === 'projects') return `
+                  <section id="projects" class="px-gutter-xl py-section">
+                    <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+                      <div class="flex flex-wrap items-end justify-between gap-gutter-sm">
+                        <div>
+                          <span class="font-label text-label-sm uppercase tracking-widest" style="color:${accent}">MY PORTFOLIO</span>
+                          <h2 class="font-headline text-headline-lg">Featured Projects</h2>
+                        </div>
+                        <span class="inline-flex items-center gap-gutter-xs font-label text-label-md" style="color:${accent}">
+                          <span>View All Projects</span>
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                        </span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+                        ${state.projects.map(proj => `
+                          <article class="rounded-lg border overflow-hidden shadow-sm flex flex-col ${cardBg}">
+                            <img src="${esc(proj.imageUrl)}" alt="${esc(proj.title)}" class="w-full h-44 object-cover">
+                            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+                              <div>
+                                <h3 class="font-title text-title-md">${esc(proj.title)}</h3>
+                                <p class="font-body text-body-sm ${mutedText}">${esc(proj.subtitle)}</p>
+                              </div>
+                              <div class="flex items-center justify-between pt-gutter-xs">
+                                <div class="flex flex-wrap gap-gutter-xs">
+                                  ${proj.techStack.slice(0, 2).map(t => `<span class="px-gutter-sm py-gutter-xs rounded-full ${softSectionBg} font-label text-label-sm ${mutedText}">${esc(t)}</span>`).join('')}
+                                </div>
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center bg-light-secondary-container" style="color:${accent}">
+                                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                                </span>
+                              </div>
+                            </div>
+                          </article>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </section>
+                `;
+
+                if (secId === 'experience') return `
+                  <section class="px-gutter-xl py-section ${softSectionBg}">
+                    <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+                      <div>
+                        <span class="font-label text-label-sm uppercase tracking-widest" style="color:${accent}">CAREER</span>
+                        <h2 class="font-headline text-headline-md">Experience &amp; Education</h2>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                        ${state.experience.map(exp => `
+                          <article class="p-gutter-lg rounded-lg border shadow-sm flex flex-col gap-gutter-xs ${cardBg}">
+                            <span class="font-label text-label-sm" style="color:${accent}">${esc(exp.duration)}</span>
+                            <h3 class="font-title text-title-lg">${esc(exp.role)}</h3>
+                            <p class="font-label text-label-md ${mutedText}">${esc(exp.company)}</p>
+                            <p class="font-body text-body-sm ${mutedText}">${esc(exp.description)}</p>
+                          </article>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </section>
+                `;
+
+                if (secId === 'contact') return `
+                  <section class="px-gutter-xl py-gutter-lg">
+                    <div class="max-w-5xl mx-auto rounded-xl bg-light-inverse-surface text-light-inverse-on-surface p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">LET'S TALK</span>
+                        <h2 class="font-headline text-headline-md">Got a Project in Mind?</h2>
+                        <p class="font-body text-body-sm opacity-80">Always open to new collaborations and exciting product challenges.</p>
+                      </div>
+                      <a href="mailto:${esc(p.email)}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-on-primary font-label text-label-md shadow-sm" style="background-color:${accent}">
+                        <span>Contact Me</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                      </a>
+                    </div>
+                  </section>
+                `;
+                return '';
+              }).join('')}
+            </div>
+
+            <footer class="px-gutter-xl py-gutter-md border-t ${isDark ? 'border-dark-outline-variant/40' : 'border-light-outline-variant/40'} flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm ${mutedText}">© 2026 ${esc(p.firstName)} ${esc(p.lastName)}. Built with FolioCraft.</span>
+              <span class="font-body text-body-sm ${mutedText}">${esc(p.location)}</span>
+            </footer>
+          </div>
+        `;
+      }
+
+      function applyViewAndViewport() {
+        const editorPanel = document.getElementById('editor-panel');
+        const previewToolbar = document.getElementById('preview-toolbar');
+        const publishedBanner = document.getElementById('published-banner');
+        const frame = document.getElementById('portfolio-frame');
+        const vm = state.settings.viewMode;
+        const vp = state.settings.viewport;
+
+        document.querySelectorAll('[data-view-tab]').forEach(btn => {
+          const active = btn.dataset.viewTab === vm;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change'
+            : 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+        });
+
+        document.querySelectorAll('[data-template-btn]').forEach(btn => {
+          const active = btn.dataset.templateBtn === state.settings.template;
+          btn.className = active
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-bright text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change'
+            : 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+        });
+
+        document.querySelectorAll('[data-viewport-btn]').forEach(btn => {
+          const active = btn.dataset.viewportBtn === vp;
+          btn.className = active
+            ? 'p-gutter-xs rounded-full bg-light-surface-bright text-light-primary shadow-sm transition-colors duration-state-change'
+            : 'p-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        });
+
+        if (vm === 'editor') {
+          editorPanel.hidden = false;
+          previewToolbar.hidden = false;
+          publishedBanner.hidden = true;
+        } else if (vm === 'preview') {
+          editorPanel.hidden = true;
+          previewToolbar.hidden = false;
+          publishedBanner.hidden = true;
+        } else {
+          editorPanel.hidden = true;
+          previewToolbar.hidden = true;
+          publishedBanner.hidden = false;
+        }
+
+        frame.classList.remove('max-w-full', 'max-w-[768px]', 'max-w-[390px]');
+        if (vm === 'published' || vp === 'desktop') frame.classList.add('max-w-full');
+        else if (vp === 'tablet') frame.classList.add('max-w-[768px]');
+        else frame.classList.add('max-w-[390px]');
+
+        const slug = (state.profile.firstName + '-' + state.profile.lastName).toLowerCase().replace(/[^a-z0-9-]/g, '');
+        document.getElementById('preview-url-label').textContent = 'foliocraft.app/u/' + slug;
+      }
+
+      // Event Delegation
+      document.addEventListener('click', e => {
+        const viewBtn = e.target.closest('[data-view-tab]');
+        if (viewBtn) {
+          state.settings.viewMode = viewBtn.dataset.viewTab;
+          saveState();
+          applyViewAndViewport();
+          return;
+        }
+
+        const tplBtn = e.target.closest('[data-template-btn]');
+        if (tplBtn) {
+          state.settings.template = tplBtn.dataset.templateBtn;
+          saveState();
+          applyViewAndViewport();
+          renderPortfolio();
+          return;
+        }
+
+        const vpBtn = e.target.closest('[data-viewport-btn]');
+        if (vpBtn) {
+          state.settings.viewport = vpBtn.dataset.viewportBtn;
+          saveState();
+          applyViewAndViewport();
+          return;
+        }
+
+        const edTab = e.target.closest('[data-editor-tab]');
+        if (edTab) {
+          state.settings.editorTab = edTab.dataset.editorTab;
+          saveState();
+          renderEditor();
+          return;
+        }
+
+        const mobPane = e.target.closest('[data-mobile-pane]');
+        if (mobPane) {
+          const isEd = mobPane.dataset.mobilePane === 'editor';
+          document.getElementById('editor-panel').hidden = !isEd;
+          document.getElementById('preview-panel').hidden = isEd;
+          return;
+        }
+
+        const avPick = e.target.closest('[data-avatar-pick]');
+        if (avPick) {
+          state.profile.avatarUrl = avPick.dataset.avatarPick;
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const aiToggle = e.target.closest('[data-ai-toggle]');
+        if (aiToggle) {
+          const pop = document.getElementById('ai-popover-' + aiToggle.dataset.aiToggle);
+          if (pop) pop.hidden = !pop.hidden;
+          return;
+        }
+
+        const aiApply = e.target.closest('[data-ai-apply]');
+        if (aiApply) {
+          const target = aiApply.dataset.aiApply;
+          const tone = aiApply.dataset.tone;
+          const pop = document.getElementById('ai-popover-' + target);
+          if (pop) pop.hidden = true;
+          showToast('Enhancing copy (' + tone + ')...');
+          setTimeout(() => {
+            if (target === 'bio') {
+              state.profile.bio = getAiSuggestion(state.profile.bio, tone, 'bio');
+            } else if (target.startsWith('proj-')) {
+              const id = target.replace('proj-', '');
+              const proj = state.projects.find(x => x.id === id);
+              if (proj) proj.description = getAiSuggestion(proj.description, tone, 'project');
+            }
+            saveState();
+            renderEditor();
+            renderPortfolio();
+            showToast('Updated with ' + tone + ' tone');
+          }, 350);
+          return;
+        }
+
+        const delSkill = e.target.closest('[data-delete-skill]');
+        if (delSkill) {
+          state.skills = state.skills.filter(s => s.id !== delSkill.dataset.deleteSkill);
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        if (e.target.closest('#add-project-btn')) {
+          state.projects.push({
+            id: 'p' + Date.now(),
+            title: 'New Portfolio Project',
+            subtitle: 'Web Application',
+            description: 'Describe the problem solved, architecture, and measurable outcomes.',
+            techStack: ['React', 'Tailwind CSS'],
+            liveUrl: '',
+            githubUrl: '',
+            imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAkSDZ3M9arukZ67Bph2YBHNPQREAwIjKC2zcrsZUk2lUOwf4-89Z9FZSGsg1JhBiv3jUneNRf0yNlm8rbAfKj2pBjusKk9YLFZ35kW9mgR9iUXKBvrImpBwcSzg-O56o81NwjVk-Pd4LasCXvY9GM9myU5yz2t3B31pW_vidVV-vi_mzJt88DMPz8KliAwV2qR3tGj3-YQ8DwG3V_ldvA3JGCVduEM8bMQrBs1x6-jOl42a2s'
+          });
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const delProj = e.target.closest('[data-delete-proj]');
+        if (delProj) {
+          state.projects = state.projects.filter(p => p.id !== delProj.dataset.deleteProj);
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const moveProj = e.target.closest('[data-move-proj]');
+        if (moveProj) {
+          const idx = Number(moveProj.dataset.moveProj);
+          const dir = Number(moveProj.dataset.dir);
+          const next = idx + dir;
+          if (next >= 0 && next < state.projects.length) {
+            const tmp = state.projects[idx];
+            state.projects[idx] = state.projects[next];
+            state.projects[next] = tmp;
+            saveState();
+            renderEditor();
+            renderPortfolio();
+          }
+          return;
+        }
+
+        if (e.target.closest('#add-exp-btn')) {
+          state.experience.push({
+            id: 'e' + Date.now(),
+            role: 'Software Engineer',
+            company: 'Tech Studio',
+            duration: '2025 — Present',
+            description: 'Built scalable user interfaces and APIs.'
+          });
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const delExp = e.target.closest('[data-delete-exp]');
+        if (delExp) {
+          state.experience = state.experience.filter(x => x.id !== delExp.dataset.deleteExp);
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const togSec = e.target.closest('[data-toggle-sec]');
+        if (togSec) {
+          const sec = state.sections.find(s => s.id === togSec.dataset.toggleSec);
+          if (sec) sec.visible = !sec.visible;
+          saveState();
+          renderEditor();
+          renderPortfolio();
+          return;
+        }
+
+        const moveSec = e.target.closest('[data-move-sec]');
+        if (moveSec) {
+          const idx = Number(moveSec.dataset.moveSec);
+          const dir = Number(moveSec.dataset.dir);
+          const next = idx + dir;
+          if (next >= 0 && next < state.sections.length) {
+            const tmp = state.sections[idx];
+            state.sections[idx] = state.sections[next];
+            state.sections[next] = tmp;
+            saveState();
+            renderEditor();
+            renderPortfolio();
+          }
+          return;
+        }
+
+        const accPreset = e.target.closest('[data-accent-preset]');
+        if (accPreset) {
+          state.settings.accentColor = accPreset.dataset.accentPreset;
+          document.getElementById('custom-accent-input').value = state.settings.accentColor;
+          saveState();
+          renderPortfolio();
+          return;
+        }
+
+        const modeBtn = e.target.closest('[data-mode-btn]');
+        if (modeBtn) {
+          state.settings.mode = modeBtn.dataset.modeBtn;
+          saveState();
+          renderPortfolio();
+          return;
+        }
+
+        const fontBtn = e.target.closest('[data-font-btn]');
+        if (fontBtn) {
+          state.settings.font = fontBtn.dataset.fontBtn;
+          saveState();
+          renderPortfolio();
+          return;
+        }
+      });
+
+      // Live Input Sync
+      document.addEventListener('input', e => {
+        const pf = e.target.dataset.profileField;
+        if (pf) {
+          state.profile[pf] = e.target.value;
+          saveState();
+          renderPortfolio();
+          applyViewAndViewport();
+          return;
+        }
+        const sf = e.target.dataset.socialField;
+        if (sf) {
+          state.profile.socials[sf] = e.target.value;
+          saveState();
+          renderPortfolio();
+          return;
+        }
+        const projId = e.target.dataset.projId;
+        if (projId) {
+          const proj = state.projects.find(x => x.id === projId);
+          const field = e.target.dataset.projField;
+          if (proj && field) {
+            proj[field] = field === 'techStack'
+              ? e.target.value.split(',').map(s => s.trim()).filter(Boolean)
+              : e.target.value;
+            saveState();
+            renderPortfolio();
+          }
+          return;
+        }
+        const expId = e.target.dataset.expId;
+        if (expId) {
+          const exp = state.experience.find(x => x.id === expId);
+          const field = e.target.dataset.expField;
+          if (exp && field) {
+            exp[field] = e.target.value;
+            saveState();
+            renderPortfolio();
+          }
+          return;
+        }
+        if (e.target.id === 'custom-accent-input') {
+          if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+            state.settings.accentColor = e.target.value;
+            saveState();
+            renderPortfolio();
+          }
+        }
+      });
+
+      document.addEventListener('submit', e => {
+        if (e.target.id === 'add-skill-form') {
+          e.preventDefault();
+          const nameInput = document.getElementById('new-skill-name');
+          const catSelect = document.getElementById('new-skill-cat');
+          const val = nameInput.value.trim();
+          if (val) {
+            state.skills.push({ id: 's' + Date.now(), name: val, category: catSelect.value, level: 88, icon: 'code' });
+            saveState();
+            renderEditor();
+            renderPortfolio();
+          }
+        }
+      });
+
+      // Top bar actions
+      document.getElementById('mobile-template-select').addEventListener('change', e => {
+        state.settings.template = e.target.value;
+        saveState();
+        applyViewAndViewport();
+        renderPortfolio();
+      });
+
+      document.getElementById('open-theme-btn').addEventListener('click', () => {
+        document.getElementById('theme-drawer').hidden = false;
+        document.getElementById('theme-drawer-backdrop').hidden = false;
+      });
+      document.getElementById('close-theme-btn').addEventListener('click', () => {
+        document.getElementById('theme-drawer').hidden = true;
+        document.getElementById('theme-drawer-backdrop').hidden = true;
+      });
+      document.getElementById('theme-drawer-backdrop').addEventListener('click', () => {
+        document.getElementById('theme-drawer').hidden = true;
+        document.getElementById('theme-drawer-backdrop').hidden = true;
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveState();
+        renderEditor();
+        applyViewAndViewport();
+        renderPortfolio();
+        showToast('Demo data restored');
+      });
+
+      document.getElementById('publish-btn').addEventListener('click', () => {
+        saveState();
+        state.settings.viewMode = 'published';
+        applyViewAndViewport();
+        showToast('Portfolio saved and published');
+      });
+
+      document.getElementById('back-to-editor-btn').addEventListener('click', () => {
+        state.settings.viewMode = 'editor';
+        saveState();
+        applyViewAndViewport();
+      });
+
+      document.getElementById('print-pdf-btn').addEventListener('click', () => {
+        showToast('Use browser Print (Cmd/Ctrl+P) or Stitch Export');
+      });
+
+      document.getElementById('export-html-btn').addEventListener('click', () => {
+        const htmlContent = document.getElementById('portfolio-render-root').innerHTML;
+        const fullDoc = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' — Portfolio</title>\n  <script src="https://cdn.tailwindcss.com"><\/script>\n  <link href="https://fonts.googleapis.com/css2?family=' + encodeURIComponent(state.settings.font) + ':wght@400;500;600;700&display=swap" rel="stylesheet">\n</head>\n<body>\n' + htmlContent + '\n</body>\n</html>';
+        document.getElementById('export-code-area').value = fullDoc;
+        document.getElementById('export-modal').hidden = false;
+      });
+
+      document.getElementById('close-export-btn').addEventListener('click', () => {
+        document.getElementById('export-modal').hidden = true;
+      });
+
+      document.getElementById('copy-export-btn').addEventListener('click', () => {
+        const area = document.getElementById('export-code-area');
+        area.select();
+        try {
+          navigator.clipboard && navigator.clipboard.writeText(area.value);
+        } catch (e) {}
+        showToast('Standalone HTML copied');
+      });
+
+      // Initialize
+      renderEditor();
+      applyViewAndViewport();
+      renderPortfolio();
+    })();
+  </script>
+
+
+</body></html>

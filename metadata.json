@@ -1,0 +1,6 @@
+{
+  "name": "FolioCraft",
+  "description": "Modern portfolio builder with real-time live preview, customizable themes, multi-template layouts, AI copy enhancement, and standalone HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

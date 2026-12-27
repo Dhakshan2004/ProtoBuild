@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* protobuild Studio UI Shell — Crisp White & Red Theme */
+  --color-ui-bg: #F8FAFC;
+  --color-ui-surface: #FFFFFF;
+  --color-ui-elevated: #F4F4F5;
+  --color-ui-hover: #E4E4E7;
+  --color-ui-border: #E4E4E7;
+  --color-ui-text: #18181B;
+  --color-ui-muted: #52525B;
+  --color-ui-accent: #DC2626;
+  --color-ui-accent-hover: #B91C1C;
+  --color-ui-accent-soft: #FEE2E2;
+  --color-ui-accent-text: #991B1B;
+
+  /* Brand Accent Tokens */
+  --color-crimson: #DC2626;
+  --color-royal-blue: #DC2626;
+  --color-deep-blue: #991B1B;
+  --color-sky-blue: #EF4444;
+  --color-milk-white: #FFFFFF;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+
+  /* Portfolio Canvas — Crisp White Light Mode Palette */
+  --color-light-primary: #DC2626;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B91C1C;
+  --color-light-on-primary-container: #FEE2E2;
+  --color-light-secondary: #18181B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEE2E2;
+  --color-light-on-secondary-container: #7F1D1D;
+  --color-light-tertiary: #9A3412;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #18181B;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #E4E4E7;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F4F5;
+  --color-light-surface-container: #FAFAFA;
+  --color-light-surface-container-high: #E4E4E7;
+  --color-light-surface-container-highest: #D4D4D8;
+  --color-light-on-surface: #18181B;
+  --color-light-surface-variant: #F4F4F5;
+  --color-light-on-surface-variant: #52525B;
+  --color-light-outline: #71717A;
+  --color-light-outline-variant: #E4E4E7;
+  --color-light-inverse-surface: #991B1B;
+  --color-light-inverse-on-surface: #FFFFFF;
+
+  /* Portfolio Canvas — Red to Light Red Gradient Dark Mode */
+  --color-dark-primary: #FECACA;
+  --color-dark-on-primary: #7F1D1D;
+  --color-dark-primary-container: #EF4444;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #FEE2E2;
+  --color-dark-on-secondary: #7F1D1D;
+  --color-dark-secondary-container: rgba(254, 226, 226, 0.22);
+  --color-dark-on-secondary-container: #FFFFFF;
+  --color-dark-tertiary: #FED7AA;
+  --color-dark-on-tertiary: #7C2D12;
+  --color-dark-error: #FECACA;
+  --color-dark-on-error: #7F1D1D;
+  --color-dark-background: #991B1B;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #8F1A1A;
+  --color-dark-surface-dim: #7F1D1D;
+  --color-dark-surface-bright: #DC2626;
+  --color-dark-surface-container-lowest: #7F1D1D;
+  --color-dark-surface-container-low: rgba(127, 29, 29, 0.42);
+  --color-dark-surface-container: rgba(127, 29, 29, 0.56);
+  --color-dark-surface-container-high: rgba(153, 27, 27, 0.72);
+  --color-dark-surface-container-highest: rgba(254, 202, 202, 0.26);
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: rgba(254, 202, 202, 0.24);
+  --color-dark-on-surface-variant: #FEE2E2;
+  --color-dark-outline: #FECACA;
+  --color-dark-outline-variant: rgba(254, 202, 202, 0.34);
+  --color-dark-inverse-surface: #FFFFFF;
+  --color-dark-inverse-on-surface: #7F1D1D;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-label: "Poppins", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* Transitions */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Crisp White Studio Shell & Panels */
+.red-gradient-bg {
+  background: #F4F4F5;
+}
+
+.red-gradient-panel {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* Red-to-light-red gradient retained for Dark preview mode inside portfolio canvas */
+.red-gradient-canvas {
+  background: linear-gradient(135deg, #991B1B 0%, #DC2626 52%, #F87171 100%);
+}
+
+/* Live opacity adjustment scope applied to portfolio preview & exported HTML */
+#portfolio-render-root article,
+#portfolio-render-root .pf-card {
+  opacity: var(--pf-card-opacity, 1);
+  transition: opacity 150ms ease-out;
+}
+#portfolio-render-root img {
+  opacity: var(--pf-image-opacity, 1);
+  transition: opacity 150ms ease-out;
+}
+#portfolio-render-root .pf-accent {
+  opacity: var(--pf-accent-opacity, 1);
+  transition: opacity 150ms ease-out;
+}
+#portfolio-render-root a[style*="background-color"],
+#portfolio-render-root button[style*="background-color"],
+#portfolio-render-root div[style*="background-color"] {
+  opacity: var(--pf-accent-opacity, 1);
+}
+
+/* Clean subtle scrollbars */
+.preview-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.32);
+  border-radius: 9999px;
+}
+.preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.55);
+}
+.preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+}
+
+/* Print / Save as PDF support — prints only the live portfolio canvas */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  #workspace-root {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #preview-panel {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #portfolio-frame {
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  #portfolio-render-root {
+    overflow: visible !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
